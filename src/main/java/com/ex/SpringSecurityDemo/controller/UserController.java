@@ -72,6 +72,5 @@ public String jwtHello() {
 
     return "Hello! JWT authentication successful";
 }
-
 	}
 

@@ -19,6 +19,10 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+//JwtAuthFilter extends OncePerRequestFilter to check incoming requests for a JWT token in the Authorization header. 
+//If a token exists, it extracts the username, loads user details from the database and stores the authenticated user in SecurityContextHolder.
+
+//For the first-time login, Spring Security validates the username and password and generates a JWT if credentials are correct. The client then reuses this token for subsequent secured API requests until it expires.
 @Component
 public class JwtAuthFilter extends OncePerRequestFilter {
 

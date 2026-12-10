@@ -22,26 +22,27 @@ public class JwtSecurityConfig {
             HttpSecurity http) throws Exception {
 
         http
-            .securityMatcher("/jwt/**")
+            .securityMatcher("/jwt/**")  //matchers should go through jwt validation
 
-            .csrf(csrf -> csrf.disable())
+            .csrf(csrf -> csrf.disable())  ////
 
             .sessionManagement(session ->
-                session.sessionCreationPolicy(
+                session.sessionCreationPolicy(   //// making this as statelss not to create any http session
                     SessionCreationPolicy.STATELESS
                 )
             )
 
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/jwt/login").permitAll()
-                .anyRequest().authenticated()
+                .anyRequest().authenticated()      // since user logins first time so no jwt 
             )
 
             .addFilterBefore(
                 jwtAuthFilter,
                 UsernamePasswordAuthenticationFilter.class
-            );
+            );    // goes to filtere class to perform main steps
 
         return http.build();
     }
 }
+//This class tells the which urls should be authentiates via jwt and basic http authentication public etc

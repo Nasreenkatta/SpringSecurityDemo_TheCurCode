@@ -28,7 +28,6 @@ public class JwtService {
 		                .signWith(key)
 		                .compact();
 		    }
-
 		    public String extractUsername(String token) {
 
 		        return Jwts.parser()
